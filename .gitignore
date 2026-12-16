@@ -1,0 +1,22 @@
+# Rust build output
+/target
+
+# Debug symbols
+*.pdb
+
+# rustfmt backups
+**/*.rs.bk
+
+# Runtime state written next to the executable
+deskneko.ini
+
+# Scratch files from manual testing
+.help.txt
+.out.txt
+.err.txt
+
+# Editor and OS noise
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
