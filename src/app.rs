@@ -226,6 +226,11 @@ impl Cat {
         self.grab_stop = true;
         self.nudge = true;
         self.reset_idle_animation();
+        if self.force_sleep {
+            // A sleeping cat stays asleep where it was dropped, instead of
+            // running back to the spot where sleep was toggled on.
+            self.mouse = self.pos;
+        }
     }
 
     /// Sprite while dragging: scratches the wall opposite to the movement direction.
@@ -388,6 +393,27 @@ mod tests {
             neko.tick(bounds());
         }
         assert_eq!(neko.pos, Point::new(500.0, 500.0));
+        assert!(Anim::Sleeping.cells().contains(&neko.cell));
+    }
+
+    #[test]
+    fn sleeping_cat_stays_asleep_where_it_is_dropped() {
+        let mut neko = Cat::new(Point::new(500.0, 500.0), Point::new(0.0, 0.0), 10.0, 7);
+        neko.toggle_sleep();
+        for _ in 0..20 {
+            neko.tick(bounds());
+        }
+        assert!(Anim::Sleeping.cells().contains(&neko.cell));
+
+        neko.begin_grab();
+        neko.pos = Point::new(800.0, 400.0);
+        neko.tick(bounds());
+        neko.end_grab();
+
+        for _ in 0..20 {
+            neko.tick(bounds());
+            assert_eq!(neko.pos, Point::new(800.0, 400.0), "ran back to old spot");
+        }
         assert!(Anim::Sleeping.cells().contains(&neko.cell));
     }
 

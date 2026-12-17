@@ -332,12 +332,12 @@ impl Pet {
         }
         self.drag = None;
         unsafe { ReleaseCapture() };
-        self.cat.end_grab();
 
         // Do not let the cat be "forgotten" outside the visible area.
         let b = self.bounds();
         self.cat.pos.x = self.cat.pos.x.clamp(b.min_x, b.max_x);
         self.cat.pos.y = self.cat.pos.y.clamp(b.min_y, b.max_y);
+        self.cat.end_grab();
         self.render();
     }
 
@@ -473,6 +473,9 @@ impl Pet {
         let b = self.bounds();
         self.cat.pos.x = self.cat.pos.x.clamp(b.min_x, b.max_x);
         self.cat.pos.y = self.cat.pos.y.clamp(b.min_y, b.max_y);
+        if self.cat.force_sleep {
+            self.cat.mouse = self.cat.pos;
+        }
         self.render();
     }
 
