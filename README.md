@@ -6,6 +6,16 @@ A cat that walks around your **Windows desktop** — it chases the mouse, sleeps
 
 Six skins embedded in the executable (spritesheet 256×128, 8×4 grid of 32×32 cells).
 
+## Download
+
+Prebuilt for Windows — no toolchain needed:
+
+- [`deskneko.exe`](https://github.com/devilzcore/deskneko/releases/latest/download/deskneko.exe) — portable single file (~260 KB), just run it
+- [`deskneko-windows-x64.zip`](https://github.com/devilzcore/deskneko/releases/latest/download/deskneko-windows-x64.zip) — the exe plus README, LICENSE and THIRD_PARTY_NOTICES
+- [`deskneko-sprites.zip`](https://github.com/devilzcore/deskneko/releases/latest/download/deskneko-sprites.zip) — the six spritesheets (public domain), for educational and personal projects
+
+The source is available through **Code → Download ZIP** or `git clone`.
+
 ## Run
 
 ```powershell
